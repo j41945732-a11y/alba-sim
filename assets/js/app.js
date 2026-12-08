@@ -1,9 +1,9 @@
 /* 알바체험 ALBA SIM — 앱 화면 */
-import { api, ApiError, session } from './api.js?v=7';
-import { APP_VERSION, CACHE_KEY } from './config.js?v=7';
-import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=7';
-import { Simulation, h } from './engine.js?v=7';
-import { renderInfo } from './info.js?v=7';
+import { api, ApiError, session } from './api.js?v=8';
+import { APP_VERSION, CACHE_KEY } from './config.js?v=8';
+import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=8';
+import { Simulation, h } from './engine.js?v=8';
+import { renderInfo } from './info.js?v=8';
 
 const app = document.getElementById('app');
 const screen = document.getElementById('screen');

@@ -1,5 +1,5 @@
 /* 알바체험 관리자 콘솔 */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=7';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=8';
 
 const KEY = 'alba.sim.admin.session.v1';
 const $ = (sel) => document.querySelector(sel);
@@ -270,11 +270,8 @@ async function renderContents(view) {
               const next = !(c.is_public !== false);
               await save({ is_public: next });
               c.is_public = next;
-              e.currentTarget.classList.toggle('on', next);
-              const tag = e.currentTarget.parentElement.parentElement.querySelector('.tag');
-              tag.className = `tag ${next ? 'on' : 'off'}`;
-              tag.textContent = next ? '공개' : '비공개';
               toast(`${name} ${next ? '공개' : '비공개'}로 변경했습니다.`);
+              render();
             },
           }))),
       h('div', { class: 'adm-grid2' },

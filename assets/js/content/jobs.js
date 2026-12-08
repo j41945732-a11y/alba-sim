@@ -1,12 +1,12 @@
 /* 알바체험 — 콘텐츠 목록과 난이도 정의 */
-import { convenience } from './convenience.js?v=3';
-import { cafe } from './cafe.js?v=3';
-import { fastfood } from './fastfood.js?v=3';
-import { restaurant } from './restaurant.js?v=3';
-import { apparel } from './apparel.js?v=3';
-import { pcroom } from './pcroom.js?v=3';
-import { cinema } from './cinema.js?v=3';
-import { logistics } from './logistics.js?v=3';
+import { convenience } from './convenience.js?v=4';
+import { cafe } from './cafe.js?v=4';
+import { fastfood } from './fastfood.js?v=4';
+import { restaurant } from './restaurant.js?v=4';
+import { apparel } from './apparel.js?v=4';
+import { pcroom } from './pcroom.js?v=4';
+import { cinema } from './cinema.js?v=4';
+import { logistics } from './logistics.js?v=4';
 
 export const JOBS = [convenience, cafe, fastfood, restaurant, apparel, pcroom, cinema, logistics];
 export const JOB_COUNT = JOBS.length;

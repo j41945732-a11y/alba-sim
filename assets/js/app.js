@@ -1,9 +1,9 @@
 /* 알바체험 ALBA SIM — 앱 화면 */
-import { api, ApiError, session } from './api.js?v=3';
-import { APP_VERSION, CACHE_KEY } from './config.js?v=3';
-import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=3';
-import { Simulation, h } from './engine.js?v=3';
-import { renderInfo } from './info.js?v=3';
+import { api, ApiError, session } from './api.js?v=4';
+import { APP_VERSION, CACHE_KEY } from './config.js?v=4';
+import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=4';
+import { Simulation, h } from './engine.js?v=4';
+import { renderInfo } from './info.js?v=4';
 
 const app = document.getElementById('app');
 const screen = document.getElementById('screen');
@@ -287,7 +287,7 @@ function renderHome() {
 
   const quick = h('div', { class: 'quickstart' },
     h('div', { class: 'qs-txt' },
-      h('b', {}, '처음이세요? 초보자 모드로 시작해 보세요'),
+      h('b', {}, '처음이세요? 초보자 모드로 시작하세요'),
       h('p', {}, '안내가 자세하고 시간이 넉넉합니다.')),
     h('button', { class: 'btn', onclick: () => { state.difficulty = 'beginner'; go('jobs'); } }, '알바 고르기'));
 

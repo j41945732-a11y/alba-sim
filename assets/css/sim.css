@@ -162,3 +162,6 @@
 .bullets.bad li::before{content:"!";color:var(--bad);font-weight:900;left:3px}
 .result-actions{display:grid;gap:8px;margin-top:16px}
 .result-actions .btn{padding:13px}
+
+/* 피드백 해설 줄바꿈 */
+.feedback .edu{display:block}

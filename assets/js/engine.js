@@ -474,7 +474,7 @@ function numPad({ onSubmit, maxLen = 8 }) {
       },
     }, k));
   });
-  const submitBtn = h('button', { class: 'keypad wide btn primary block', type: 'button', onclick: () => onSubmit(value) }, '확인');
+  const submitBtn = h('button', { class: 'btn primary block', type: 'button', onclick: () => onSubmit(value) }, '확인');
   return { display, pad, submitBtn, get value() { return value; }, setVal };
 }
 
@@ -494,24 +494,31 @@ RENDERERS.scan = (ctx) => {
     posTotal, posLines);
 
   const cartWrap = h('div', { class: 'cart-items' });
+  const cartBtns = [];
   const renderCart = () => {
-    cartWrap.replaceChildren(...t.cart.map((it, i) => h('button', {
-      class: `cart-item${scanned.has(i) ? ' scanned' : ''}`,
-      onclick: () => {
-        if (phase !== 'scan' || ctx.locked) return;
-        if (scanned.has(i)) { ctx.toast('이미 스캔한 상품입니다.'); return; }
-        scanned.add(i);
-        total += it.price * (it.qty || 1);
-        posTotal.textContent = won(total);
-        posLines.append(h('li', {}, h('span', {}, it.name), h('span', {}, won(it.price * (it.qty || 1)))));
-        renderCart();
-        if (scanned.size === t.cart.length) startPay();
+    if (cartBtns.length) return;
+    t.cart.forEach((it, i) => {
+      const btn = h('button', {
+        class: 'cart-item',
+        onclick: () => {
+          if (phase !== 'scan' || ctx.locked) return;
+          if (scanned.has(i)) { ctx.toast('이미 스캔한 상품입니다.'); return; }
+          scanned.add(i);
+          total += it.price * (it.qty || 1);
+          btn.classList.add('scanned');
+          btn.lastElementChild.textContent = '스캔됨';
+          posTotal.textContent = won(total);
+          posLines.append(h('li', {}, h('span', {}, it.name), h('span', {}, won(it.price * (it.qty || 1)))));
+          if (scanned.size === t.cart.length) startPay();
+        },
       },
-    },
-    h('div', { style: 'flex:1;min-width:0' },
-      h('div', { class: 'ci-name' }, it.name),
-      h('div', { class: 'ci-meta' }, `${it.barcode || ''} · ${won(it.price)}${it.qty > 1 ? ` × ${it.qty}` : ''}`)),
-    h('div', { class: 'ci-price' }, scanned.has(i) ? '스캔됨' : won(it.price * (it.qty || 1))))));
+      h('div', { style: 'flex:1;min-width:0' },
+        h('div', { class: 'ci-name' }, it.name),
+        h('div', { class: 'ci-meta' }, `${it.barcode || ''} · ${won(it.price)}${it.qty > 1 ? ` × ${it.qty}` : ''}`)),
+      h('div', { class: 'ci-price' }, won(it.price * (it.qty || 1))));
+      cartBtns.push(btn);
+      cartWrap.append(btn);
+    });
   };
 
   const shelfWrap = h('div', { class: 'shelf' });

@@ -277,3 +277,6 @@ ul{margin:0;padding:0;list-style:none}
   .auth-wrap{max-width:420px;padding-top:40px}
   .toast-root{bottom:24px}
 }
+
+/* hidden 속성이 레이아웃 클래스에 밀리지 않게 */
+[hidden]{display:none !important}

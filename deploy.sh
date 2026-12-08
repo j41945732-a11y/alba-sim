@@ -9,6 +9,9 @@ find assets/js -name '*.js' -print0 | xargs -0 sed -i -E "s/\.js\?v=[0-9]+/.js?v
 # 엔트리 스크립트 갱신
 sed -i -E "s|assets/js/app\.js\?v=[0-9]+|assets/js/app.js?v=$B|" index.html
 sed -i -E "s|assets/js/admin\.js\?v=[0-9]+|assets/js/admin.js?v=$B|" admin/index.html
+# CSS 갱신
+find assets/css -name "*.css" -print0 | xargs -0 sed -i -E "s/\?v=[0-9]+//g"
+sed -i -E "s|assets/css/([a-z]+)\.css(\?v=[0-9]+)?|assets/css/\1.css?v=$B|g" index.html admin/index.html
 git add -A
 git -c user.email=j41945732@gmail.com -c user.name="j41945732-a11y" commit -qm "${1:-ALBA SIM 배포 v$B}" || true
 git push -q origin main

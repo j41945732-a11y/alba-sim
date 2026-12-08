@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=1';
+import { DIFFICULTIES } from './content/jobs.js?v=2';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {
@@ -74,7 +74,7 @@ export class Simulation {
 
     this.steps = [];
     this.stages.forEach((stage, si) => {
-      this.steps.push({ kind: 'cover', stage: si });
+      if (si > 0) this.steps.push({ kind: 'cover', stage: si });
       stage.tasks.forEach((task, ti) => this.steps.push({ kind: 'task', stage: si, task: ti }));
     });
     this.stepIndex = 0;

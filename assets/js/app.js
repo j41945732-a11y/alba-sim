@@ -630,13 +630,13 @@ function renderRecords() {
     h('p', { class: 'tiny muted', style: 'margin:8px 2px' }, '평균은 최근 30회 기록 기준입니다.'),
 
     h('div', { class: 'section stack' },
-      recs.length ? ...recs.map((r) => h('button', { class: 'card rec', onclick: () => go(`job/${r.job_key}`) },
+      ...(recs.length ? recs.map((r) => h('button', { class: 'card rec', onclick: () => go(`job/${r.job_key}`) },
         h('div', { class: `grade ${r.grade}` }, r.grade),
         h('div', { style: 'flex:1;min-width:0' },
           h('b', {}, r.job_name),
           h('div', { class: 'meta' }, `${diffLabel(r.difficulty)} · 실수 ${r.mistakes}회 · ${Math.floor((r.duration_sec || 0) / 60)}분 · ${dateKo(r.created_at)}`)),
         h('div', { class: 'score' }, h('b', {}, `${r.score}`), h('span', {}, `+${r.exp} XP`))))
-        : h('div', { class: 'card empty' }, '아직 체험 기록이 없습니다. 첫 알바를 시작해 보세요.')),
+        : [h('div', { class: 'card empty' }, '아직 체험 기록이 없습니다. 첫 알바를 시작해 보세요.')])),
 
     recs.length ? null : h('button', { class: 'btn primary block', style: 'margin-top:12px', onclick: () => go('jobs') }, '알바 체험하러 가기'),
   ));

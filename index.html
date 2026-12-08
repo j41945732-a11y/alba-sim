@@ -26,6 +26,17 @@
 <div id="modal-root"></div>
 <div id="toast-root" class="toast-root" aria-live="polite"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">알바체험을 사용하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+  /* 로딩 중 오류가 나면 화면에 알려 준다(빈 화면 방지) */
+  window.addEventListener('error', function (e) {
+    var t = document.querySelector('.boot-text');
+    if (t && !document.getElementById('app')?.hidden === false) t.textContent = '앱을 불러오지 못했습니다: ' + (e.message || e.error || '알 수 없는 오류');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var t = document.querySelector('.boot-text');
+    if (t) t.textContent = '앱을 불러오지 못했습니다: ' + ((e.reason && e.reason.message) || e.reason || '알 수 없는 오류');
+  });
+</script>
 <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

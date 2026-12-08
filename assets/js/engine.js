@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=5';
+import { DIFFICULTIES } from './content/jobs.js?v=6';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {

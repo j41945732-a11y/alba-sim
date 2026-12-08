@@ -1,6 +1,6 @@
 /* ALBA SIM — Supabase RPC 클라이언트
    모든 서버 호출은 alba_ 로 시작하는 RPC 만 사용한다. */
-import { SUPABASE_URL, SUPABASE_ANON_KEY, TOKEN_KEY } from './config.js?v=5';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, TOKEN_KEY } from './config.js?v=6';
 
 export class ApiError extends Error {
   constructor(message, { code = 'error', offline = false } = {}) {

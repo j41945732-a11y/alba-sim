@@ -1,6 +1,6 @@
 /* 알바체험 — 실제 알바 정보 · 취업 준비 페이지 */
-import { h } from './engine.js?v=5';
-import { JOBS } from './content/jobs.js?v=5';
+import { h } from './engine.js?v=6';
+import { JOBS } from './content/jobs.js?v=6';
 
 export const MIN_WAGE = { year: 2026, hourly: 10320, monthly: 2156880, hours: 209, source: '고용노동부고시 제2025-47호 (2025.8.5.)' };
 

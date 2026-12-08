@@ -24,7 +24,8 @@
   const fr = document.getElementById('fr');
   fr.width = w; fr.height = hgt;
   document.getElementById('cap').textContent = w + ' × ' + hgt;
-  if (p.get('hash')) fr.src = '../' + p.get('hash');
+  const target = p.get('p') || '../index.html';
+  fr.src = target + (p.get('hash') || '');
 </script>
 </body>
 </html>

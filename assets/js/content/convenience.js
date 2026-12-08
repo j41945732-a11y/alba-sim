@@ -111,6 +111,7 @@ export const convenience = {
           ],
           pay: 'cash',
           received: 10000,
+          d: { expert: { received: 50000 } },
           time: 65,
           edu: '거스름돈은 (받은 돈 − 결제 금액)입니다. 만 원에서 6,700원을 받으면 3,300원입니다. 만 원짜리는 계산대 위에 올려 두고 거스름돈을 건넨 뒤 수납합니다.',
         },

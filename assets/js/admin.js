@@ -1,5 +1,5 @@
 /* 알바체험 관리자 콘솔 */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=10';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=11';
 
 const KEY = 'alba.sim.admin.session.v1';
 const $ = (sel) => document.querySelector(sel);

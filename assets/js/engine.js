@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=10';
+import { DIFFICULTIES } from './content/jobs.js?v=11';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {
@@ -397,7 +397,8 @@ export class Simulation {
     ];
     const weight = parts.reduce((s, [, w]) => s + w, 0) || 1;
     let score = Math.round(parts.reduce((s, [v, w]) => s + v * w, 0) / weight);
-    score = clamp(score - this.mistakes * 2, 0, 100);
+    const mistakePenalty = { beginner: 1, normal: 2, expert: 3 }[this.diffKey] || 2;
+    score = clamp(score - this.mistakes * mistakePenalty, 0, 100);
 
     const grade = score >= 92 ? 'S' : score >= 82 ? 'A' : score >= 68 ? 'B' : score >= 52 ? 'C' : 'D';
 
@@ -676,7 +677,9 @@ RENDERERS.num = (ctx) => {
   const body = h('div', { class: 'stack' },
     taskHead(t),
     h('div', { class: 'card', style: 'padding:14px' },
-      t.info ? h('ul', { class: 'bullets' }, t.info.map((i) => h('li', {}, i))) : null,
+      t.info && ctx.diff.key !== 'expert'
+        ? h('ul', { class: 'bullets' }, t.info.map((i) => h('li', {}, i)))
+        : (ctx.diff.key === 'expert' ? h('p', { class: 'small muted', style: 'margin-bottom:8px' }, '숙련자 모드: 계산 근거가 표시되지 않습니다. 직접 계산해 보세요.') : null),
       pad.display, pad.pad, pad.submitBtn),
     hintBox(t, ctx.diff));
   return { body };

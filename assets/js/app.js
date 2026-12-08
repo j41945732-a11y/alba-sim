@@ -1,9 +1,9 @@
 /* 알바체험 ALBA SIM — 앱 화면 */
-import { api, ApiError, session } from './api.js?v=10';
-import { APP_VERSION, CACHE_KEY } from './config.js?v=10';
-import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=10';
-import { Simulation, h } from './engine.js?v=10';
-import { renderInfo } from './info.js?v=10';
+import { api, ApiError, session } from './api.js?v=11';
+import { APP_VERSION, CACHE_KEY } from './config.js?v=11';
+import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=11';
+import { Simulation, h } from './engine.js?v=11';
+import { renderInfo } from './info.js?v=11';
 
 const app = document.getElementById('app');
 const screen = document.getElementById('screen');
@@ -364,7 +364,7 @@ function renderJobs() {
         h('div', { class: 'chip-row' },
           h('span', { class: `pill ${j.difficulty === '쉬움' ? 'ok' : j.difficulty === '어려움' ? 'bad' : 'gray'}` }, j.difficulty),
           h('span', { class: 'pill gray' }, j.est),
-          h('span', { class: 'pill gray' }, j.mainTasks),
+          h('span', { class: 'pill gray' }, j.skills.join(' · ')),
           a ? h('span', { class: 'pill' }, `최고 ${a.best_score}점 · ${a.plays}회`) : null)),
       h('span', { class: 'arrow muted' }, '›'));
   };

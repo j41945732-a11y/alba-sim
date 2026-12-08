@@ -175,7 +175,7 @@ export function renderInfo() {
       h('h2', {}, '🧾 알바별 실제 업무'),
       ...JOBS.map((j) => h('details', { class: 'qa' },
         h('summary', {}, `${j.emoji} ${j.name} — ${j.mainTasks}`),
-        h('div', { class: 'a' }, `${j.summary}\n\n필요한 능력: ${j.skills.join(' · ')}\n예상 체험 시간: ${j.est}`)))),
+        h('div', { class: 'a' }, `${j.summary}\n\n필요한 능력: ${j.skills.join(' · ')}\n예상 체험 시간: ${j.est}`))),
     ),
 
     h('section', { class: 'card info-block', id: 'info-mistakes' },

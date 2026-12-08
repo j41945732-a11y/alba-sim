@@ -111,6 +111,7 @@ ul{margin:0;padding:0;list-style:none}
 .today .go{margin-top:8px}
 
 .job-card{display:flex;gap:12px;padding:12px;align-items:center;width:100%;text-align:left}
+.job-card > .arrow{flex:none;margin-left:2px;font-size:18px;line-height:1}
 .job-art{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none}
 .job-meta{flex:1;min-width:0}
 .job-meta h3{font-size:14.5px;display:flex;align-items:center;gap:6px}

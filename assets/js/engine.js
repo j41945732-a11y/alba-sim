@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=4';
+import { DIFFICULTIES } from './content/jobs.js?v=5';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {
@@ -41,6 +41,15 @@ const TASK_LABEL = {
   order: '업무 순서', pick: '품목 선택', map: '매장 안내', queue: '우선순위',
   sort: '분류 정리', timing: '조리 타이밍', checklist: '마감 점검', hotspot: '매장 정리',
 };
+
+
+/* 받침에 따라 '으로/로' 선택 */
+function ro(word) {
+  const w = String(word || '').trim();
+  const last = w.charCodeAt(w.length - 1) - 0xac00;
+  if (last < 0 || last > 11171) return '로';
+  return last % 28 === 0 || last % 28 === 8 ? '로' : '으로';
+}
 
 const shuffle = (arr) => {
   const a = [...arr];
@@ -706,16 +715,18 @@ RENDERERS.order = (ctx) => {
   const grid = h('div', { class: 'pick-grid' });
   const renderSeq = () => seq.replaceChildren(...chosen.map((v, i) => h('span', { class: 'seq-chip' }, `${i + 1}. ${v}`)));
 
-  const renderPool = () => {
-    grid.replaceChildren(...pool.map((item) => h('button', {
+  const btns = pool.map((item) => {
+    const btn = h('button', {
       class: 'pick-item',
-      disabled: chosen.includes(item),
       onclick: () => {
         if (ctx.locked) return;
+        if (chosen.includes(item)) return;
         if (answer[chosen.length] === item) {
           chosen.push(item);
+          btn.disabled = true;
+          btn.classList.add('on');
+          btn.querySelector('.pi-sub').textContent = '완료';
           renderSeq();
-          renderPool();
           if (chosen.length === answer.length) {
             ctx.answer({
               ok: wrong === 0, points: 100 - wrong * 18, mistakes: 0,
@@ -733,9 +744,12 @@ RENDERERS.order = (ctx) => {
           ctx.toast('지금 단계에서 할 일이 아닙니다.');
         }
       },
-    }, item, h('span', { class: 'pi-sub' }, chosen.includes(item) ? '완료' : ''))));
-  };
-  renderSeq(); renderPool();
+    }, item, h('span', { class: 'pi-sub' }, ''));
+    grid.append(btn);
+    return btn;
+  });
+  renderSeq();
+  void btns;
 
   return {
     body: h('div', { class: 'stack' },
@@ -753,18 +767,19 @@ RENDERERS.pick = (ctx) => {
   const items = t.items || [];
   const picked = new Set();
   const grid = h('div', { class: 'pick-grid' });
+  const btns = items.map((it, i) => {
+    const btn = h('button', {
+      class: 'pick-item',
+      onclick: () => {
+        if (ctx.locked) return;
+        if (picked.has(i)) { picked.delete(i); btn.classList.remove('on'); }
+        else { picked.add(i); btn.classList.add('on'); }
+      },
+    }, it.name, it.sub ? h('span', { class: 'pi-sub' }, it.sub) : null);
+    grid.append(btn);
+    return btn;
+  });
 
-  const render = () => grid.replaceChildren(...items.map((it, i) => h('button', {
-    class: `pick-item${picked.has(i) ? ' on' : ''}`,
-    disabled: ctx.locked,
-    onclick: () => {
-      if (ctx.locked) return;
-      if (picked.has(i)) picked.delete(i); else picked.add(i);
-      render();
-    },
-  }, it.name, it.sub ? h('span', { class: 'pi-sub' }, it.sub) : null)));
-
-  render();
   const submit = h('button', {
     class: 'btn primary block',
     onclick: () => {
@@ -773,18 +788,16 @@ RENDERERS.pick = (ctx) => {
       const goods = items.map((it, i) => ({ it, i })).filter((x) => x.it.good);
       const total = goods.length;
       let correct = 0; let extra = 0;
-      const marks = new Map();
       items.forEach((it, i) => {
         const sel = picked.has(i);
         if (it.good && sel) correct += 1;
         if (!it.good && sel) extra += 1;
-        marks.set(i, { sel, good: !!it.good });
       });
-      [...grid.children].forEach((btn, i) => {
-        const m = marks.get(i);
+      btns.forEach((btn, i) => {
+        const it = items[i];
         btn.disabled = true;
-        if (m.good) btn.classList.add('correct');
-        if (m.sel && !m.good) btn.classList.add('wrong');
+        if (it.good) btn.classList.add('correct');
+        if (picked.has(i) && !it.good) btn.classList.add('wrong');
       });
       const missing = total - correct;
       const points = clamp(Math.round((total ? (correct / total) * 100 : 0) - extra * 25 - missing * 10), 0, 100);
@@ -830,7 +843,7 @@ RENDERERS.map = (ctx) => {
           feedback: {
             tone: z.id === t.answer ? 'ok' : 'bad',
             title: z.id === t.answer ? '정확한 위치입니다' : '다른 구역입니다',
-            body: z.id === t.answer ? `${z.name}으로 안내하면 됩니다.` : `정답은 "${(t.zones.find((x) => x.id === t.answer) || {}).name}"입니다.`,
+            body: z.id === t.answer ? `${z.name}${ro(z.name)} 안내하면 됩니다.` : `정답은 "${(t.zones.find((x) => x.id === t.answer) || {}).name}"입니다.`,
             edu: t.edu,
           },
         });

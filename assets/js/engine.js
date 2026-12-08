@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=6';
+import { DIFFICULTIES } from './content/jobs.js?v=7';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {
@@ -336,6 +336,7 @@ export class Simulation {
       points: clamp(Math.round(result.points || 0), 0, 100),
       ok: !!result.ok,
       ms: elapsed,
+      limit: this.limit || 0,
       timeRatio: ratio,
       timed: !!this.limit,
       note: result.feedback && result.feedback.body ? result.feedback.body : '',
@@ -377,7 +378,12 @@ export class Simulation {
     const accuracy = Math.round(avg(accTasks.map((r) => r.points)) ?? 0);
     const service = Math.round(avg(svcTasks.map((r) => r.points)) ?? 0);
     const problem = Math.round(avg(prbTasks.map((r) => r.points)) ?? 0);
-    const speed = timed.length ? Math.round(avg(timed.map((r) => clamp(r.timeRatio, 0, 1) * 100))) : Math.round(avg(this.results.map((r) => (r.ok ? 100 : 60))) ?? 60);
+    const speed = timed.length
+      ? Math.round(avg(timed.map((r) => {
+        const expected = Math.max(3, r.limit * 0.55);
+        return clamp((expected / Math.max(1, r.ms / 1000)) * 100, 25, 100);
+      })))
+      : Math.round(avg(this.results.map((r) => (r.ok ? 100 : 60))) ?? 70);
     const completion = Math.round((this.results.filter((r) => !r.timeout).length / Math.max(1, this.results.length)) * 100);
 
     const has = (n) => (n === null ? 60 : n);
@@ -1001,16 +1007,18 @@ RENDERERS.checklist = (ctx) => {
   const t = ctx.params;
   const checked = new Set();
   const list = h('div');
-  const render = () => list.replaceChildren(...(t.items || []).map((it, i) => h('button', {
-    class: `chk${checked.has(i) ? ' on' : ''}`,
-    disabled: ctx.locked,
-    onclick: () => {
-      if (ctx.locked) return;
-      if (checked.has(i)) checked.delete(i); else checked.add(i);
-      render();
-    },
-  }, h('span', { class: 'box' }, '✓'), h('span', { class: 'txt' }, it.text))));
-  render();
+  const btns = (t.items || []).map((it, i) => {
+    const btn = h('button', {
+      class: 'chk',
+      onclick: () => {
+        if (ctx.locked) return;
+        if (checked.has(i)) { checked.delete(i); btn.classList.remove('on'); }
+        else { checked.add(i); btn.classList.add('on'); }
+      },
+    }, h('span', { class: 'box' }, '✓'), h('span', { class: 'txt' }, it.text));
+    list.append(btn);
+    return btn;
+  });
 
   const submit = h('button', {
     class: 'btn primary block',
@@ -1018,26 +1026,27 @@ RENDERERS.checklist = (ctx) => {
       if (ctx.locked) return;
       ctx.locked = true;
       const real = (t.items || []).map((it, i) => ({ it, i })).filter((x) => x.it.real);
-      let done = 0; let fake = 0;
+      let done = 0;
+      const wrongPicks = [];
       (t.items || []).forEach((it, i) => {
         const sel = checked.has(i);
         if (it.real && sel) done += 1;
-        if (!it.real && sel) fake += 1;
+        if (!it.real && sel) wrongPicks.push(it);
       });
-      [...list.children].forEach((btn, i) => {
-        btn.disabled = true;
+      btns.forEach((btn, i) => {
         const it = t.items[i];
-        if (it.real && checked.has(i)) btn.classList.add('on');
+        btn.disabled = true;
+        if (it.real && !checked.has(i)) btn.classList.add('wrong');
         if (!it.real && checked.has(i)) btn.classList.add('wrong');
       });
-      const points = clamp(Math.round((done / Math.max(1, real.length)) * 100 - fake * 20), 0, 100);
-      const why = (t.items || []).filter((it) => !it.real && it.why).map((it) => it.why)[0];
+      const points = clamp(Math.round((done / Math.max(1, real.length)) * 100 - wrongPicks.length * 20), 0, 100);
+      const why = wrongPicks.map((it) => it.why).filter(Boolean).join(' ');
       ctx.answer({
-        ok: done === real.length && fake === 0, points, mistakes: fake,
+        ok: done === real.length && wrongPicks.length === 0, points, mistakes: wrongPicks.length,
         feedback: {
-          tone: done === real.length && fake === 0 ? 'ok' : 'mid',
-          title: done === real.length && fake === 0 ? '마감을 정확히 마쳤습니다' : '빠진 항목이 있습니다',
-          body: `해야 할 일 ${done}/${real.length}개 완료${fake ? `, 하지 않아도 되는 일 ${fake}개 선택` : ''}.`,
+          tone: done === real.length && wrongPicks.length === 0 ? 'ok' : 'mid',
+          title: done === real.length && wrongPicks.length === 0 ? '마감을 정확히 마쳤습니다' : '빠진 항목이 있습니다',
+          body: `해야 할 일 ${done}/${real.length}개 완료${wrongPicks.length ? `, 하지 않아도 되는 일 ${wrongPicks.length}개 선택` : ''}.`,
           edu: `${why ? why + ' ' : ''}${t.edu || ''}`,
         },
       });

@@ -1,9 +1,9 @@
 /* 알바체험 ALBA SIM — 앱 화면 */
-import { api, ApiError, session } from './api.js?v=6';
-import { APP_VERSION, CACHE_KEY } from './config.js?v=6';
-import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=6';
-import { Simulation, h } from './engine.js?v=6';
-import { renderInfo } from './info.js?v=6';
+import { api, ApiError, session } from './api.js?v=7';
+import { APP_VERSION, CACHE_KEY } from './config.js?v=7';
+import { JOBS, JOB_COUNT, DIFFICULTIES, jobsWithOverrides, todayRecommendation } from './content/jobs.js?v=7';
+import { Simulation, h } from './engine.js?v=7';
+import { renderInfo } from './info.js?v=7';
 
 const app = document.getElementById('app');
 const screen = document.getElementById('screen');
@@ -485,6 +485,7 @@ async function saveResult(result) {
     state.me = res;
     state.saveState = 'saved';
     result.savedDuplicate = !!res.duplicate;
+    renderChrome();
   } catch (e) {
     state.saveState = `error:${e.message || '저장하지 못했습니다.'}`;
     RUN.saved.delete(result.endedAt);
@@ -554,8 +555,10 @@ function renderResult() {
       h('ul', { class: 'bullets bad' }, r.bad.map((b) => h('li', {}, b)))) : null,
 
     h('div', { class: 'section card', style: 'padding:16px' },
-      h('h2', { style: 'font-size:15px;margin-bottom:8px' }, '부족했던 능력'),
-      h('p', { class: 'small muted' }, `${r.weakest ? r.weakest.label : '업무 속도'}이(가) 가장 낮았습니다. (${r.weakest ? r.weakest.value : r.metrics.speed}점)`),
+      h('h2', { style: 'font-size:15px;margin-bottom:8px' }, (r.weakest && r.weakest.value >= 90) ? '한 번 더 다듬을 점' : '부족했던 능력'),
+      h('p', { class: 'small muted' }, (r.weakest && r.weakest.value >= 90)
+        ? `모든 항목이 90점 이상입니다. (가장 낮은 항목: ${r.weakest.label} ${r.weakest.value}점)`
+        : `가장 낮은 항목은 '${r.weakest ? r.weakest.label : '업무 속도'}'입니다. (${r.weakest ? r.weakest.value : r.metrics.speed}점)`),
       h('h3', { style: 'font-size:13.5px;margin-top:12px' }, '개선 방법'),
       h('ul', { class: 'bullets' }, (r.advice || []).map((a) => h('li', {}, a)))),
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알바체험 관리자</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101318">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+<div id="login" class="adm-login">
+  <form class="card adm-login-card" id="login-form">
+    <div class="adm-brand">
+      <span>알바체험</span>
+      <small>ADMIN CONSOLE</small>
+    </div>
+    <p class="small muted" style="margin-bottom:14px">관리자 계정으로 로그인해 주세요. 일반 사용자 계정으로는 접근할 수 없습니다.</p>
+    <div id="login-msg" class="form-msg" hidden></div>
+    <div class="field"><label for="adm-id">아이디</label><input class="input" id="adm-id" autocomplete="username" required></div>
+    <div class="field"><label for="adm-pw">비밀번호</label><input class="input" id="adm-pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary block" style="padding:13px" type="submit">로그인</button>
+    <a class="tiny muted" href="../" style="display:block;text-align:center;margin-top:14px">← 알바체험으로 돌아가기</a>
+  </form>
+</div>
+
+<div id="console" class="adm-console" hidden>
+  <aside class="adm-side">
+    <div class="adm-brand"><span>알바체험</span><small>ADMIN</small></div>
+    <nav id="adm-nav"></nav>
+    <div class="adm-side-foot">
+      <div id="adm-who" class="tiny"></div>
+      <button class="btn sm block" id="adm-logout" style="margin-top:8px">로그아웃</button>
+      <a class="tiny muted" href="../" style="display:block;margin-top:8px">사이트로 이동 ↗</a>
+    </div>
+  </aside>
+  <main class="adm-main">
+    <header class="adm-head">
+      <h1 id="adm-title">대시보드</h1>
+      <button class="btn sm" id="adm-refresh">새로고침</button>
+    </header>
+    <div id="adm-view" class="adm-view"></div>
+  </main>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

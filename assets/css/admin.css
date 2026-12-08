@@ -1,0 +1,76 @@
+/* 알바체험 관리자 콘솔 스타일 */
+.admin-body{background:#f2f4f8}
+.adm-login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 0%,#e6eeff,transparent 50%),#f2f4f8}
+.adm-login-card{width:100%;max-width:380px;padding:24px}
+.adm-brand{display:flex;flex-direction:column;gap:2px;margin-bottom:16px}
+.adm-brand span{font-weight:900;font-size:19px;letter-spacing:-.02em}
+.adm-brand small{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--brand)}
+
+.adm-console{display:grid;grid-template-columns:230px 1fr;min-height:100dvh}
+.adm-side{background:#101318;color:#e8edf4;padding:20px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh}
+.adm-side .adm-brand span{color:#fff}
+.adm-side nav{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.adm-nav-btn{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;color:#aab3c2;font-size:13.5px;font-weight:600;text-align:left}
+.adm-nav-btn:hover{background:#1b2029;color:#fff}
+.adm-nav-btn.on{background:#1f6feb;color:#fff}
+.adm-side-foot{margin-top:auto;color:#8d97a6}
+.adm-side-foot .btn{background:#1b2029;border-color:#2a313c;color:#e8edf4}
+.adm-main{padding:22px 26px 60px;min-width:0}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.adm-head h1{font-size:20px;letter-spacing:-.02em}
+.adm-view{display:flex;flex-direction:column;gap:16px}
+
+.adm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.adm-kpi{padding:16px}
+.adm-kpi b{display:block;font-size:24px;letter-spacing:-.02em}
+.adm-kpi span{font-size:12px;color:var(--sub)}
+.adm-kpi .up{font-size:11px;color:var(--ok);font-weight:700}
+
+.adm-panel{padding:16px}
+.adm-panel h2{font-size:15px;margin-bottom:10px}
+table.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:left;color:var(--sub);font-weight:700;font-size:11.5px;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:0}
+.adm-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.adm-table tr.click{cursor:pointer}
+.adm-table tr.click:hover{background:#f7f9fc}
+
+.adm-bar{height:8px;background:#eef0f4;border-radius:99px;overflow:hidden;min-width:60px}
+.adm-bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.adm-chart{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:8px}
+.adm-chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.adm-chart .col i{width:100%;background:linear-gradient(#5aa2ff,#1f6feb);border-radius:5px 5px 2px 2px;min-height:2px}
+.adm-chart .col span{font-size:9.5px;color:var(--sub);white-space:nowrap}
+
+.adm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-job{padding:14px;display:grid;gap:8px}
+.adm-job-head{display:flex;align-items:center;gap:8px}
+.adm-job-head b{font-size:14px}
+.adm-job-head .emoji{font-size:20px}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;background:#eef0f4;color:var(--sub)}
+.tag.on{background:var(--ok-soft);color:var(--ok)}
+.tag.off{background:var(--bad-soft);color:var(--bad)}
+
+.switch{position:relative;width:42px;height:24px;border-radius:99px;background:#d5dae2;transition:background .15s;flex:none}
+.switch.on{background:var(--brand)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on::after{left:21px}
+
+.adm-inc{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px}
+.adm-inc b{display:block;font-size:12.5px}
+.adm-inc .del{color:var(--bad);font-size:11.5px;font-weight:700;margin-left:auto}
+
+textarea.input{min-height:80px;resize:vertical;line-height:1.55}
+.adm-empty{padding:30px;text-align:center;color:var(--sub);font-size:13px}
+
+@media(max-width:820px){
+  .adm-console{grid-template-columns:1fr}
+  .adm-side{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px}
+  .adm-side nav{flex-direction:row;margin:0;overflow-x:auto;flex:1}
+  .adm-side-foot{margin:0;display:flex;gap:8px;align-items:center}
+  .adm-brand{display:none}
+  .adm-main{padding:16px}
+  .adm-grid2{grid-template-columns:1fr}
+}

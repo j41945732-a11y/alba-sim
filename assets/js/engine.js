@@ -1,5 +1,5 @@
 /* 알바체험 — 시뮬레이션 엔진 (8단계 · 12가지 업무 유형) */
-import { DIFFICULTIES } from './content/jobs.js?v=8';
+import { DIFFICULTIES } from './content/jobs.js?v=9';
 
 /* ---------- DOM 헬퍼 ---------- */
 export function h(tag, props, ...kids) {
@@ -327,6 +327,7 @@ export class Simulation {
     const ratio = this.limit ? clamp(this.limit / Math.max(1, elapsed / 1000), 0, 1.25) : 1;
 
     if (result.mistakes) this.mistakes += result.mistakes;
+    else if (!result.ok && !result.timeout && (result.points || 0) < 60) this.mistakes += 1;
 
     this.results.push({
       stage: this.stageIndex,
@@ -431,7 +432,10 @@ export class Simulation {
       good: good.slice(0, 6),
       bad: bad.slice(0, 6),
       weakest: weak[0],
-      advice: weak.slice(0, 2).map((w) => ADVICE[w.key]),
+      advice: weak[0].value >= 85
+        ? ['모든 항목이 85점 이상입니다. 난이도를 "일반"이나 "숙련자"로 올려 한 단계 더 도전해 보세요.',
+           '속도를 더 끌어올리려면 업무 순서를 먼저 정해 두고 손이 먼저 움직이게 해 보세요.']
+        : weak.slice(0, 2).map((w) => ADVICE[w.key]),
       tips: this.job.tips,
       aptitude: this.job.aptitudes,
       endedAt: Date.now(),
